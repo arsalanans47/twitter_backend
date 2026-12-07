@@ -1,0 +1,30 @@
+const { TweetRepository } = require('../repository/index');
+
+class TweetService {
+  constructor() {
+    this.tweetRepository = new TweetRepository();
+  }
+
+  async create(data){
+    const content = data.content;
+    // this regex extracts hashtags
+    const tags = content.match(/#[a-zA-Z0-9]+/g);
+    tags = tags.map((tag) => tag.substring(1));
+    console.log(tags);
+    const tweet = await this.tweetRepository.create(data);
+    // todo create hashtags and add here
+    /** 
+     * 1. bulcreate in mongoose
+     * 2. filter title of hashtags based on multiple tags
+     * 3. how to add tweet id inside all the hashtags
+     */
+    return tweet;
+  }
+}
+
+module.exports = TweetService;
+
+
+/*
+    This is my #first #tweet . I am really # excited
+*/
