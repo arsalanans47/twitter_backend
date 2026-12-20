@@ -5,14 +5,7 @@ const tweetSchema = new mongoose.Schema({
     type: String,
     required: true,
     max: [250, 'Tweet cannot exceed 250 characters']
-  },
-  hashtags: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Hashtag'
-    }
-  ]
-
+  }
 }, {timestamps: true });
 
 

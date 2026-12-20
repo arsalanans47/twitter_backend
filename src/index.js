@@ -14,5 +14,5 @@ app.listen(3000, async () => {
   console.log("Database connected successfully");
 
   // let ser = new service();
-  // await ser.create({content: "Done with #refactpr"})
+  // await ser.create({content: "i have #hashtag removed from tweetSchema #hashtag"});
 }); 
