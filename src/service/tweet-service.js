@@ -11,7 +11,7 @@ class TweetService {
   async create(data){
     const content = data.content;
     // this regex extracts hashtags
-    const tags = content.match(/#[a-zA-Z0-9]+/g).map((tag) => tag.substring(1)).map(tag => tag.toLowerCase());
+    const tags = content.match(/#[a-zA-Z0-9]+/g).map((tag) => tag.substring(1).toLowerCase());
     
     
     const tweet = await this.tweetRepository.create(data);

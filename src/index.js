@@ -1,18 +1,17 @@
 import express from 'express';
 import { connect } from './config/database.js';
+import bodyParser from 'body-parser';
+
+import apiRoutes from './routes/index.js';
+
 const app = express();
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use('/api', apiRoutes);
 
-// const { TweetRepository } = require('./repository/index');
-// const TweetService = require('./service/tweet-service');
-
-import hasTagRepository from './repository/hashtag-repository.js';
-import service from './service/tweet-service.js';
 
 app.listen(3000, async () => {
   console.log("Server is running on port 3000");
   await connect();
   console.log("Database connected successfully");
-
-  // let ser = new service();
-  // await ser.create({content: "i have #hashtag removed from tweetSchema #hashtag"});
 }); 
